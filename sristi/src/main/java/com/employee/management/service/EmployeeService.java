@@ -11,20 +11,20 @@ import java.util.List;
 @Service
 public class EmployeeService {
 
-
+        //variable from repo
     private final EmployeeRepository employeeRepository;
 
-    // Constructor injection
+    //Constructor injection
     public EmployeeService(EmployeeRepository employeeRepository) {
-        this.employeeRepository = employeeRepository;
+        this.employeeRepository=employeeRepository;
     }
 
-    // CREATE employee
+    //CREATE employee
     public Employee saveEmployee(Employee employee) {
         return employeeRepository.save(employee);
     }
 
-    // GET all employees
+    //GET all employees
     public List<Employee> getAllEmployees() {
         return employeeRepository.findAll();
     }
@@ -34,7 +34,7 @@ public class EmployeeService {
                 .orElseThrow(() ->
                         new RuntimeException("Employee not found with id: " + id));
     }
-    // UPDATE employee
+    //UPDATE employee
     public Employee updateEmployee(Long id, Employee updatedEmployee) {
 
         Employee employee = getEmployeeById(id);
@@ -50,7 +50,7 @@ public class EmployeeService {
     }
 
 
-    // DELETE employee
+    //DELETE employee
     public void deleteEmployee(Long id) {
         Employee employee = getEmployeeById(id);
         employeeRepository.delete(employee);

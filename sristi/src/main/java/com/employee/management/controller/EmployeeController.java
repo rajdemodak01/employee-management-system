@@ -14,9 +14,9 @@ import java.util.List;
 public class EmployeeController {
 
     private final EmployeeService employeeService;
-
+    //constructor injection
     public EmployeeController(EmployeeService employeeService) {
-        this.employeeService = employeeService;
+        this.employeeService=employeeService;
     }
     // CREATE employee
     @PostMapping
