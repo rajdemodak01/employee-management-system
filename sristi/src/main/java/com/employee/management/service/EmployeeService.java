@@ -4,6 +4,7 @@ package com.employee.management.service;
 import com.employee.management.entity.Employee;
 import com.employee.management.repository.EmployeeRepository;
 import org.springframework.stereotype.Service;
+import com.employee.management.exception.EmployeeNotFoundException;
 
 
 import java.util.List;
@@ -32,7 +33,9 @@ public class EmployeeService {
     public Employee getEmployeeById(Long id) {
         return employeeRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Employee not found with id: " + id));
+                        new EmployeeNotFoundException(
+                                "Employee not found with id: " + id
+                        ));
     }
     //UPDATE employee
     public Employee updateEmployee(Long id, Employee updatedEmployee) {
